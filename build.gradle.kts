@@ -10,6 +10,14 @@ base {
     archivesName = project.findProperty("archives_base_name") as? String ?:name
 }
 
+val generatedResourcesPath = "src/generated/resources"
+
+sourceSets {
+    main {
+        resources.srcDir(generatedResourcesPath)
+    }
+}
+
 repositories {
     // Add repositories to retrieve artifacts from in here.
     // You should only use this when depending on other mods because
@@ -48,16 +56,16 @@ dependencies {
         "net.fabricmc:fabric-loader:${project.property("loader_version")}"
     )
 
-    // Fabric API. This is technically optional, but you probably want it anyway.
-    //modImplementation(
-    //    "net.fabricmc.fabric-api:fabric-api:${project.fabric_version}"
-    //)
+    // Fabric API.
+    modImplementation("net.fabricmc.fabric-api:fabric-api:${
+        project.property("fapi_version")
+    }")
     
     // Uncomment the following line to enable the deprecated Fabric API modules. 
     // These are included in the Fabric API production distribution and allow you to update your mod to the latest modules at a later more convenient time.
 
     //modImplementation("net.fabricmc.fabric-api:fabric-api-deprecated:${
-    //    project.fabric_version
+    //    project.property("fapi_version")
     //}")
     //modImplementation(files("nbtutils-0.0.1a1.jar"))
     //modImplementation(files("nbtutils_bridge_mc-0.0.1-a1.jar"))
@@ -109,4 +117,31 @@ publishing {
         // The repositories here will be used for publishing your artifact, not for
         // retrieving dependencies.
     }
+}
+
+val isWindowsOs = org.apache.tools.ant.taskdefs.condition.Os.isFamily(
+    org.apache.tools.ant.taskdefs.condition.Os.FAMILY_WINDOWS
+)
+val defaultPythonExecutable =
+project.findProperty("pythonCmd") as? String ?: System.getenv("PYTHON") ?:
+if (isWindowsOs) "python" else "python3"
+
+val generateAssets = tasks.register<Exec>("generateAssets") {
+    group = "generation"
+    description = "Regenerates all resources using Python generator scripts."
+    commandLine(defaultPythonExecutable, "-m", "reg.generate_all", "--src-dir",
+                "src/main/resources", "--out-dir", generatedResourcesPath)
+}
+
+val verifyAssets = tasks.register<Exec>("verifyAssets") {
+    group = "verification"
+    description =
+"Verifies if all generated resources are in sync using Python generator scripts."
+    commandLine(defaultPythonExecutable, "-m", "reg.generate_all", "--src-dir",
+                "src/main/resources", "--out-dir", generatedResourcesPath,
+                "--dry-run")
+}
+
+tasks.named("check") {
+    dependsOn(verifyAssets)
 }

@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "id": "cntrafficsymbols_core",
-  "version": "0.0.3-a1",
+  "version": "0.0.3-a2",
   "name": "CNTrafficSymbols Core",
   "description": "Core module of CNTrafficSymbols",
   "authors": [
@@ -18,6 +18,10 @@
   "license": "GPL-2.0-or-later",
   "icon": "assets/cntrafficsymbols_core/textures/icon.png",
   "environment": "*",
+  "entrypoints": {
+    "main": ["io.github.eat_ram.cntrafficsymbols.core.Main"],
+    "client": ["io.github.eat_ram.cntrafficsymbols.core.client.MainClient"]
+  },
   "mixins": [
     "cntrafficsymbols_core.mixins.json",
     "cntrafficsymbols_core-worldedit.mixins.json",
@@ -29,6 +33,7 @@
   "depends": {
     "fabricloader": ">=0.18.0",
     "minecraft": "~26.3",
-    "java": ">=25"
+    "java": ">=25",
+    "fabric-api": "*"
   }
 }
