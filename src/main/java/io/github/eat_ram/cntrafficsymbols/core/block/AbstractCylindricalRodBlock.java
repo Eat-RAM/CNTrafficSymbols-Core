@@ -1,10 +1,5 @@
 package io.github.eat_ram.cntrafficsymbols.core.block;
 
-import java.util.Iterator;
-import java.util.List;
-import java.util.AbstractMap.SimpleImmutableEntry;
-import java.util.Map.Entry;
-
 import net.minecraft.block.Block;
 import net.minecraft.block.BlockState;
 import net.minecraft.fluid.Fluid;
@@ -14,280 +9,411 @@ import net.minecraft.util.math.Direction;
 import net.minecraft.util.shape.VoxelShape;
 import net.minecraft.world.WorldAccess;
 import org.jetbrains.annotations.NotNull;
-import org.joml.Vector3d;
 
 import static net.minecraft.util.shape.VoxelShapes.cuboid;
 import static net.minecraft.util.shape.VoxelShapes.empty;
 import static net.minecraft.util.shape.VoxelShapes.union;
 
 public abstract class AbstractCylindricalRodBlock extends Block {
-    public static final List<Entry<Vector3d, Vector3d>> DOWN_CENTER_BASE =
-    List.of(new SimpleImmutableEntry<>(
-        new Vector3d(0.375, 0., 0.4375), new Vector3d(0.625, 0.5, 0.5625)
-    ), new SimpleImmutableEntry<>(
-        new Vector3d(0.4375, 0., 0.375), new Vector3d(0.5625, 0.5, 0.625)
-    ));
-    public static final VoxelShape DOWN_CENTER =
-    createOffsetShape(DOWN_CENTER_BASE, 0, 0, 0);
-    public static final VoxelShape DOWN_NORTH =
-    createOffsetShape(DOWN_CENTER_BASE, 0, 0, -.375);
-    public static final VoxelShape DOWN_NORTHEAST =
-    createOffsetShape(DOWN_CENTER_BASE, .375, 0, -.375);
-    public static final VoxelShape DOWN_EAST =
-    createOffsetShape(DOWN_CENTER_BASE, .375, 0, 0);
-    public static final VoxelShape DOWN_SOUTHEAST =
-    createOffsetShape(DOWN_CENTER_BASE, .375, 0, .375);
-    public static final VoxelShape DOWN_SOUTH =
-    createOffsetShape(DOWN_CENTER_BASE, 0, 0, .375);
-    public static final VoxelShape DOWN_SOUTHWEST =
-    createOffsetShape(DOWN_CENTER_BASE, -.375, 0, .375);
-    public static final VoxelShape DOWN_WEST =
-    createOffsetShape(DOWN_CENTER_BASE, -.375, 0, 0);
-    public static final VoxelShape DOWN_NORTHWEST =
-    createOffsetShape(DOWN_CENTER_BASE, -.375, 0, -.375);
-    public static final List<Entry<Vector3d, Vector3d>> UP_CENTER_BASE =
-    List.of(new SimpleImmutableEntry<>(
-        new Vector3d(0.375, 0.5, 0.4375), new Vector3d(0.625, 1., 0.5625)
-    ), new SimpleImmutableEntry<>(
-        new Vector3d(0.4375, 0.5, 0.375), new Vector3d(0.5625, 1., 0.625)
-    ));
-    public static final VoxelShape UP_CENTER =
-    createOffsetShape(UP_CENTER_BASE, 0, 0, 0);
-    public static final VoxelShape UP_NORTH =
-    createOffsetShape(UP_CENTER_BASE, 0, 0, -.375);
-    public static final VoxelShape UP_NORTHEAST =
-    createOffsetShape(UP_CENTER_BASE, .375, 0, -.375);
-    public static final VoxelShape UP_EAST =
-    createOffsetShape(UP_CENTER_BASE, .375, 0, 0);
-    public static final VoxelShape UP_SOUTHEAST =
-    createOffsetShape(UP_CENTER_BASE, .375, 0, .375);
-    public static final VoxelShape UP_SOUTH =
-    createOffsetShape(UP_CENTER_BASE, 0, 0, .375);
-    public static final VoxelShape UP_SOUTHWEST =
-    createOffsetShape(UP_CENTER_BASE, -.375, 0, .375);
-    public static final VoxelShape UP_WEST =
-    createOffsetShape(UP_CENTER_BASE, -.375, 0, 0);
-    public static final VoxelShape UP_NORTHWEST =
-    createOffsetShape(UP_CENTER_BASE, -.375, 0, -.375);
-    public static final List<Entry<Vector3d, Vector3d>> NORTH_CENTER_BASE =
-    List.of(new SimpleImmutableEntry<>(
-        new Vector3d(0.375, 0.4375, 0.), new Vector3d(0.625, 0.5625, 0.5)
-    ), new SimpleImmutableEntry<>(
-        new Vector3d(0.4375, 0.375, 0.), new Vector3d(0.5625, 0.625, 0.5)
-    ));
-    public static final VoxelShape NORTH_CENTER =
-    createOffsetShape(NORTH_CENTER_BASE, 0, 0, 0);
-    public static final VoxelShape NORTH_UPPER =
-    createOffsetShape(NORTH_CENTER_BASE, 0, .375, 0);
-    public static final VoxelShape NORTH_UPPEREAST =
-    createOffsetShape(NORTH_CENTER_BASE, .375, .375, 0);
-    public static final VoxelShape NORTH_EAST =
-    createOffsetShape(NORTH_CENTER_BASE, .375, 0, 0);
-    public static final VoxelShape NORTH_LOWEREAST =
-    createOffsetShape(NORTH_CENTER_BASE, .375, -.375, 0);
-    public static final VoxelShape NORTH_LOWER =
-    createOffsetShape(NORTH_CENTER_BASE, 0, -.375, 0);
-    public static final VoxelShape NORTH_LOWERWEST =
-    createOffsetShape(NORTH_CENTER_BASE, -.375, -.375, 0);
-    public static final VoxelShape NORTH_WEST =
-    createOffsetShape(NORTH_CENTER_BASE, -.375, 0, 0);
-    public static final VoxelShape NORTH_UPPERWEST =
-    createOffsetShape(NORTH_CENTER_BASE, -.375, .375, 0);
-    public static final List<Entry<Vector3d, Vector3d>> SOUTH_CENTER_BASE =
-    List.of(new SimpleImmutableEntry<>(
-        new Vector3d(0.375, 0.4375, 0.5), new Vector3d(0.625, 0.5625, 1.)
-    ), new SimpleImmutableEntry<>(
-        new Vector3d(0.4375, 0.375, 0.5), new Vector3d(0.5625, 0.625, 1.)
-    ));
-    public static final VoxelShape SOUTH_CENTER =
-    createOffsetShape(SOUTH_CENTER_BASE, 0, 0, 0);
-    public static final VoxelShape SOUTH_UPPER =
-    createOffsetShape(SOUTH_CENTER_BASE, 0, .375, 0);
-    public static final VoxelShape SOUTH_UPPEREAST =
-    createOffsetShape(SOUTH_CENTER_BASE, .375, .375, 0);
-    public static final VoxelShape SOUTH_EAST =
-    createOffsetShape(SOUTH_CENTER_BASE, .375, 0, 0);
-    public static final VoxelShape SOUTH_LOWEREAST =
-    createOffsetShape(SOUTH_CENTER_BASE, .375, -.375, 0);
-    public static final VoxelShape SOUTH_LOWER =
-    createOffsetShape(SOUTH_CENTER_BASE, 0, -.375, 0);
-    public static final VoxelShape SOUTH_LOWERWEST =
-    createOffsetShape(SOUTH_CENTER_BASE, -.375, -.375, 0);
-    public static final VoxelShape SOUTH_WEST =
-    createOffsetShape(SOUTH_CENTER_BASE, -.375, 0, 0);
-    public static final VoxelShape SOUTH_UPPERWEST =
-    createOffsetShape(SOUTH_CENTER_BASE, -.375, .375, 0);
-    public static final List<Entry<Vector3d, Vector3d>> WEST_CENTER_BASE =
-    List.of(new SimpleImmutableEntry<>(
-        new Vector3d(0., 0.4375, 0.375), new Vector3d(0.5, 0.5625, 0.625)
-    ), new SimpleImmutableEntry<>(
-        new Vector3d(0., 0.375, 0.4375), new Vector3d(0.5, 0.625, 0.5625)
-    ));
-    public static final VoxelShape WEST_CENTER =
-    createOffsetShape(WEST_CENTER_BASE, 0, 0, 0);
-    public static final VoxelShape WEST_UPPER =
-    createOffsetShape(WEST_CENTER_BASE, 0, .375, 0);
-    public static final VoxelShape WEST_UPPERSOUTH =
-    createOffsetShape(WEST_CENTER_BASE, 0, .375, .375);
-    public static final VoxelShape WEST_SOUTH =
-    createOffsetShape(WEST_CENTER_BASE, 0, 0, .375);
-    public static final VoxelShape WEST_LOWERSOUTH =
-    createOffsetShape(WEST_CENTER_BASE, 0, -.375, .375);
-    public static final VoxelShape WEST_LOWER =
-    createOffsetShape(WEST_CENTER_BASE, 0, -.375, 0);
-    public static final VoxelShape WEST_LOWERNORTH =
-    createOffsetShape(WEST_CENTER_BASE, 0, -.375, -.375);
-    public static final VoxelShape WEST_NORTH =
-    createOffsetShape(WEST_CENTER_BASE, 0, 0, -.375);
-    public static final VoxelShape WEST_UPPERNORTH =
-    createOffsetShape(WEST_CENTER_BASE, 0, .375, -.375);
-    public static final List<Entry<Vector3d, Vector3d>> EAST_CENTER_BASE =
-    List.of(new SimpleImmutableEntry<>(
-        new Vector3d(0.5, 0.4375, 0.375), new Vector3d(1., 0.5625, 0.625)
-    ), new SimpleImmutableEntry<>(
-        new Vector3d(0.5, 0.375, 0.4375), new Vector3d(1., 0.625, 0.5625)
-    ));
-    public static final VoxelShape EAST_CENTER =
-    createOffsetShape(EAST_CENTER_BASE, 0, 0, 0);
-    public static final VoxelShape EAST_UPPER =
-    createOffsetShape(EAST_CENTER_BASE, 0, .375, 0);
-    public static final VoxelShape EAST_UPPERSOUTH =
-    createOffsetShape(EAST_CENTER_BASE, 0, .375, .375);
-    public static final VoxelShape EAST_SOUTH =
-    createOffsetShape(EAST_CENTER_BASE, 0, 0, .375);
-    public static final VoxelShape EAST_LOWERSOUTH =
-    createOffsetShape(EAST_CENTER_BASE, 0, -.375, .375);
-    public static final VoxelShape EAST_LOWER =
-    createOffsetShape(EAST_CENTER_BASE, 0, -.375, 0);
-    public static final VoxelShape EAST_LOWERNORTH =
-    createOffsetShape(EAST_CENTER_BASE, 0, -.375, -.375);
-    public static final VoxelShape EAST_NORTH =
-    createOffsetShape(EAST_CENTER_BASE, 0, 0, -.375);
-    public static final VoxelShape EAST_UPPERNORTH =
-    createOffsetShape(EAST_CENTER_BASE, 0, .375, -.375);
-    public static final List<Entry<Vector3d, Vector3d>> X_CENTER_BASE =
-    List.of(new SimpleImmutableEntry<>(
-        new Vector3d(0., 0.4375, 0.375), new Vector3d(1., 0.5625, 0.625)
-    ), new SimpleImmutableEntry<>(
-        new Vector3d(0., 0.375, 0.4375), new Vector3d(1., 0.625, 0.5625)
-    ));
-    public static final VoxelShape X_CENTER =
-    createOffsetShape(X_CENTER_BASE, 0, 0, 0);
-    public static final VoxelShape X_UPPER =
-    createOffsetShape(X_CENTER_BASE, 0, .375, 0);
-    public static final VoxelShape X_UPPERSOUTH =
-    createOffsetShape(X_CENTER_BASE, 0, .375, .375);
-    public static final VoxelShape X_SOUTH =
-    createOffsetShape(X_CENTER_BASE, 0, 0, .375);
-    public static final VoxelShape X_LOWERSOUTH =
-    createOffsetShape(X_CENTER_BASE, 0, -.375, .375);
-    public static final VoxelShape X_LOWER =
-    createOffsetShape(X_CENTER_BASE, 0, -.375, 0);
-    public static final VoxelShape X_LOWERNORTH =
-    createOffsetShape(X_CENTER_BASE, 0, -.375, -.375);
-    public static final VoxelShape X_NORTH =
-    createOffsetShape(X_CENTER_BASE, 0, 0, -.375);
-    public static final VoxelShape X_UPPERNORTH =
-    createOffsetShape(X_CENTER_BASE, 0, .375, -.375);
-    public static final List<Entry<Vector3d, Vector3d>> Y_CENTER_BASE =
-    List.of(new SimpleImmutableEntry<>(
-        new Vector3d(0.375, 0., 0.4375), new Vector3d(0.625, 1., 0.5625)
-    ), new SimpleImmutableEntry<>(
-        new Vector3d(0.4375, 0., 0.375), new Vector3d(0.5625, 1., 0.625)
-    ));
-    public static final VoxelShape Y_CENTER =
-    createOffsetShape(Y_CENTER_BASE, 0, 0, 0);
-    public static final VoxelShape Y_NORTH =
-    createOffsetShape(Y_CENTER_BASE, 0, 0, -.375);
-    public static final VoxelShape Y_NORTHEAST =
-    createOffsetShape(Y_CENTER_BASE, .375, 0, -.375);
-    public static final VoxelShape Y_EAST =
-    createOffsetShape(Y_CENTER_BASE, .375, 0, 0);
-    public static final VoxelShape Y_SOUTHEAST =
-    createOffsetShape(Y_CENTER_BASE, .375, 0, .375);
-    public static final VoxelShape Y_SOUTH =
-    createOffsetShape(Y_CENTER_BASE, 0, 0, .375);
-    public static final VoxelShape Y_SOUTHWEST =
-    createOffsetShape(Y_CENTER_BASE, -.375, 0, .375);
-    public static final VoxelShape Y_WEST =
-    createOffsetShape(Y_CENTER_BASE, -.375, 0, 0);
-    public static final VoxelShape Y_NORTHWEST =
-    createOffsetShape(Y_CENTER_BASE, -.375, 0, -.375);
-    public static final List<Entry<Vector3d, Vector3d>> Z_CENTER_BASE =
-    List.of(new SimpleImmutableEntry<>(
-        new Vector3d(0.375, 0.4375, 0.), new Vector3d(0.625, 0.5625, 1.)
-    ), new SimpleImmutableEntry<>(
-        new Vector3d(0.4375, 0.375, 0.), new Vector3d(0.5625, 0.625, 1.)
-    ));
-    public static final VoxelShape Z_CENTER =
-    createOffsetShape(Z_CENTER_BASE, 0, 0, 0);
-    public static final VoxelShape Z_UPPER =
-    createOffsetShape(Z_CENTER_BASE, 0, .375, 0);
-    public static final VoxelShape Z_UPPEREAST =
-    createOffsetShape(Z_CENTER_BASE, .375, .375, 0);
-    public static final VoxelShape Z_EAST =
-    createOffsetShape(Z_CENTER_BASE, .375, 0, 0);
-    public static final VoxelShape Z_LOWEREAST =
-    createOffsetShape(Z_CENTER_BASE, .375, -.375, 0);
-    public static final VoxelShape Z_LOWER =
-    createOffsetShape(Z_CENTER_BASE, 0, -.375, 0);
-    public static final VoxelShape Z_LOWERWEST =
-    createOffsetShape(Z_CENTER_BASE, -.375, -.375, 0);
-    public static final VoxelShape Z_WEST =
-    createOffsetShape(Z_CENTER_BASE, -.375, 0, 0);
-    public static final VoxelShape Z_UPPERWEST =
-    createOffsetShape(Z_CENTER_BASE, -.375, .375, 0);
-    public static final List<Entry<Vector3d, Vector3d>> INTERSECT_CENTER_BASE =
-    List.of(new SimpleImmutableEntry<>(
-        new Vector3d(0.375, 0.4375, 0.4375), new Vector3d(0.625, 0.5625, .5625)
-    ), new SimpleImmutableEntry<>(
-        new Vector3d(0.4375, 0.375, 0.4375), new Vector3d(0.5625, 0.625, .5625)
-    ), new SimpleImmutableEntry<>(
-        new Vector3d(0.4375, 0.4375, 0.375), new Vector3d(0.5625, 0.5625, .625)
-    ));
-    public static final VoxelShape INTERSECT_CENTER =
-    createOffsetShape(INTERSECT_CENTER_BASE, 0, 0, 0);
-    public static final VoxelShape INTERSECT_UPPER =
-    createOffsetShape(INTERSECT_CENTER_BASE, 0, .375, 0);
-    public static final VoxelShape INTERSECT_UPPERNORTH =
-    createOffsetShape(INTERSECT_CENTER_BASE, 0, .375, -.375);
-    public static final VoxelShape INTERSECT_UPPERNORTHEAST =
-    createOffsetShape(INTERSECT_CENTER_BASE, .375, .375, -.375);
+    private static final byte @NotNull[]@NotNull[] HALF_WIDTHS = {
+        {6, 16}, {8, 15}, {10, 14}, {11, 13}, {12, 12},
+        {13, 11}, {14, 10}, {15, 8}, {16, 6}
+    };
 
-    public static VoxelShape createOffsetShape(@NotNull Iterable<
-        ? extends @NotNull Entry<
-            ? extends @NotNull Vector3d, ? extends @NotNull Vector3d
-        >
-    > shape, double offX, double offY, double offZ) {
-        Iterator<? extends Entry<? extends Vector3d, ? extends Vector3d>> itt =
-        shape.iterator();
-        if (!(itt.hasNext())) {
-            return empty();
+    public static VoxelShape createCollisionShape(
+        Direction.@NotNull Axis axis, double bx, double by, double bz,
+        double height
+    ) {
+        VoxelShape shape = empty();
+        double start;
+        double cu;
+        double cv;
+        switch (axis) {
+            case X:  start = bx; cu = by; cv = bz; break;
+            case Z:  start = bz; cu = bx; cv = by; break;
+            default: start = by; cu = bx; cv = bz;
         }
-        Entry<? extends Vector3d, ? extends Vector3d> e = itt.next();
-        Vector3d min = e.getKey();
-        Vector3d max = e.getValue();
-        VoxelShape r = cuboid(
-            min.x + offX, min.y + offY, min.z + offZ,
-            max.x + offX, max.y + offY, max.z + offZ
-        );
-        while (itt.hasNext()) {
-            e = itt.next();
-            min = e.getKey();
-            max = e.getValue();
-            r = union(r, cuboid(
-                min.x + offX, min.y + offY, min.z + offZ,
-                max.x + offX, max.y + offY, max.z + offZ
-            ));
+        double end = start + height;
+        for (byte[] hw : HALF_WIDTHS) {
+            double du = hw[0] / 128.;
+            double dv = hw[1] / 128.;
+            shape = union(shape, switch (axis) {
+                case X ->
+                cuboid(start, cu - du, cv - dv, end, cu + du, cv + dv);
+                case Z ->
+                cuboid(cu - du, cv - dv, start, cu + du, cv + dv, end);
+                default ->
+                cuboid(cu - du, start, cv - dv, cu + du, end, cv + dv);
+            });
         }
-        return r;
+        return shape;
     }
+
+    public static VoxelShape createOutlineShape(
+        Direction.@NotNull Axis axis, double bx, double by, double bz,
+        double height
+    ) {
+        double start;
+        double cu;
+        double cv;
+        switch (axis) {
+            case X:  start = bx; cu = by; cv = bz; break;
+            case Z:  start = bz; cu = bx; cv = by; break;
+            default: start = by; cu = bx; cv = bz;
+        }
+        double end = start + height;
+        double r = 0.125;
+        return switch (axis) {
+            case X -> cuboid(start, cu - r, cv - r, end, cu + r, cv + r);
+            case Z -> cuboid(cu - r, cv - r, start, cu + r, cv + r, end);
+            default -> cuboid(cu - r, start, cv - r, cu + r, end, cv + r);
+        };
+    }
+
+    public static final VoxelShape DOWN_CENTER =
+    createCollisionShape(Direction.Axis.Y, 0.5, 0., 0.5, 0.5);
+    public static final VoxelShape OUTLINE_DOWN_CENTER =
+    createOutlineShape(Direction.Axis.Y, 0.5, 0., 0.5, 0.5);
+    public static final VoxelShape DOWN_NORTH =
+    createCollisionShape(Direction.Axis.Y, 0.5, 0., 0.125, 0.5);
+    public static final VoxelShape OUTLINE_DOWN_NORTH =
+    createOutlineShape(Direction.Axis.Y, 0.5, 0., 0.125, 0.5);
+    public static final VoxelShape DOWN_NORTHEAST =
+    createCollisionShape(Direction.Axis.Y, 0.875, 0., 0.125, 0.5);
+    public static final VoxelShape OUTLINE_DOWN_NORTHEAST =
+    createOutlineShape(Direction.Axis.Y, 0.875, 0., 0.125, 0.5);
+    public static final VoxelShape DOWN_EAST =
+    createCollisionShape(Direction.Axis.Y, 0.875, 0., 0.5, 0.5);
+    public static final VoxelShape OUTLINE_DOWN_EAST =
+    createOutlineShape(Direction.Axis.Y, 0.875, 0., 0.5, 0.5);
+    public static final VoxelShape DOWN_SOUTHEAST =
+    createCollisionShape(Direction.Axis.Y, 0.875, 0., 0.875, 0.5);
+    public static final VoxelShape OUTLINE_DOWN_SOUTHEAST =
+    createOutlineShape(Direction.Axis.Y, 0.875, 0., 0.875, 0.5);
+    public static final VoxelShape DOWN_SOUTH =
+    createCollisionShape(Direction.Axis.Y, 0.5, 0., 0.875, 0.5);
+    public static final VoxelShape OUTLINE_DOWN_SOUTH =
+    createOutlineShape(Direction.Axis.Y, 0.5, 0., 0.875, 0.5);
+    public static final VoxelShape DOWN_SOUTHWEST =
+    createCollisionShape(Direction.Axis.Y, 0.125, 0., 0.875, 0.5);
+    public static final VoxelShape OUTLINE_DOWN_SOUTHWEST =
+    createOutlineShape(Direction.Axis.Y, 0.125, 0., 0.875, 0.5);
+    public static final VoxelShape DOWN_WEST =
+    createCollisionShape(Direction.Axis.Y, 0.125, 0., 0.5, 0.5);
+    public static final VoxelShape OUTLINE_DOWN_WEST =
+    createOutlineShape(Direction.Axis.Y, 0.125, 0., 0.5, 0.5);
+    public static final VoxelShape DOWN_NORTHWEST =
+    createCollisionShape(Direction.Axis.Y, 0.125, 0., 0.125, 0.5);
+    public static final VoxelShape OUTLINE_DOWN_NORTHWEST =
+    createOutlineShape(Direction.Axis.Y, 0.125, 0., 0.125, 0.5);
+    public static final VoxelShape UP_CENTER =
+    createCollisionShape(Direction.Axis.Y, 0.5, 0.5, 0.5, 0.5);
+    public static final VoxelShape OUTLINE_UP_CENTER =
+    createOutlineShape(Direction.Axis.Y, 0.5, 0.5, 0.5, 0.5);
+    public static final VoxelShape UP_NORTH =
+    createCollisionShape(Direction.Axis.Y, 0.5, 0.5, 0.125, 0.5);
+    public static final VoxelShape OUTLINE_UP_NORTH =
+    createOutlineShape(Direction.Axis.Y, 0.5, 0.5, 0.125, 0.5);
+    public static final VoxelShape UP_NORTHEAST =
+    createCollisionShape(Direction.Axis.Y, 0.875, 0.5, 0.125, 0.5);
+    public static final VoxelShape OUTLINE_UP_NORTHEAST =
+    createOutlineShape(Direction.Axis.Y, 0.875, 0.5, 0.125, 0.5);
+    public static final VoxelShape UP_EAST =
+    createCollisionShape(Direction.Axis.Y, 0.875, 0.5, 0.5, 0.5);
+    public static final VoxelShape OUTLINE_UP_EAST =
+    createOutlineShape(Direction.Axis.Y, 0.875, 0.5, 0.5, 0.5);
+    public static final VoxelShape UP_SOUTHEAST =
+    createCollisionShape(Direction.Axis.Y, 0.875, 0.5, 0.875, 0.5);
+    public static final VoxelShape OUTLINE_UP_SOUTHEAST =
+    createOutlineShape(Direction.Axis.Y, 0.875, 0.5, 0.875, 0.5);
+    public static final VoxelShape UP_SOUTH =
+    createCollisionShape(Direction.Axis.Y, 0.5, 0.5, 0.875, 0.5);
+    public static final VoxelShape OUTLINE_UP_SOUTH =
+    createOutlineShape(Direction.Axis.Y, 0.5, 0.5, 0.875, 0.5);
+    public static final VoxelShape UP_SOUTHWEST =
+    createCollisionShape(Direction.Axis.Y, 0.125, 0.5, 0.875, 0.5);
+    public static final VoxelShape OUTLINE_UP_SOUTHWEST =
+    createOutlineShape(Direction.Axis.Y, 0.125, 0.5, 0.875, 0.5);
+    public static final VoxelShape UP_WEST =
+    createCollisionShape(Direction.Axis.Y, 0.125, 0.5, 0.5, 0.5);
+    public static final VoxelShape OUTLINE_UP_WEST =
+    createOutlineShape(Direction.Axis.Y, 0.125, 0.5, 0.5, 0.5);
+    public static final VoxelShape UP_NORTHWEST =
+    createCollisionShape(Direction.Axis.Y, 0.125, 0.5, 0.125, 0.5);
+    public static final VoxelShape OUTLINE_UP_NORTHWEST =
+    createOutlineShape(Direction.Axis.Y, 0.125, 0.5, 0.125, 0.5);
+    public static final VoxelShape NORTH_CENTER =
+    createCollisionShape(Direction.Axis.Z, 0.5, 0.5, 0., 0.5);
+    public static final VoxelShape OUTLINE_NORTH_CENTER =
+    createOutlineShape(Direction.Axis.Z, 0.5, 0.5, 0., 0.5);
+    public static final VoxelShape NORTH_UPPER =
+    createCollisionShape(Direction.Axis.Z, 0.5, 0.875, 0., 0.5);
+    public static final VoxelShape OUTLINE_NORTH_UPPER =
+    createOutlineShape(Direction.Axis.Z, 0.5, 0.875, 0., 0.5);
+    public static final VoxelShape NORTH_UPPEREAST =
+    createCollisionShape(Direction.Axis.Z, 0.875, 0.875, 0., 0.5);
+    public static final VoxelShape OUTLINE_NORTH_UPPEREAST =
+    createOutlineShape(Direction.Axis.Z, 0.875, 0.875, 0., 0.5);
+    public static final VoxelShape NORTH_EAST =
+    createCollisionShape(Direction.Axis.Z, 0.875, 0.5, 0., 0.5);
+    public static final VoxelShape OUTLINE_NORTH_EAST =
+    createOutlineShape(Direction.Axis.Z, 0.875, 0.5, 0., 0.5);
+    public static final VoxelShape NORTH_LOWEREAST =
+    createCollisionShape(Direction.Axis.Z, 0.875, 0.125, 0., 0.5);
+    public static final VoxelShape OUTLINE_NORTH_LOWEREAST =
+    createOutlineShape(Direction.Axis.Z, 0.875, 0.125, 0., 0.5);
+    public static final VoxelShape NORTH_LOWER =
+    createCollisionShape(Direction.Axis.Z, 0.5, 0.125, 0., 0.5);
+    public static final VoxelShape OUTLINE_NORTH_LOWER =
+    createOutlineShape(Direction.Axis.Z, 0.5, 0.125, 0., 0.5);
+    public static final VoxelShape NORTH_LOWERWEST =
+    createCollisionShape(Direction.Axis.Z, 0.125, 0.125, 0., 0.5);
+    public static final VoxelShape OUTLINE_NORTH_LOWERWEST =
+    createOutlineShape(Direction.Axis.Z, 0.125, 0.125, 0., 0.5);
+    public static final VoxelShape NORTH_WEST =
+    createCollisionShape(Direction.Axis.Z, 0.125, 0.5, 0., 0.5);
+    public static final VoxelShape OUTLINE_NORTH_WEST =
+    createOutlineShape(Direction.Axis.Z, 0.125, 0.5, 0., 0.5);
+    public static final VoxelShape NORTH_UPPERWEST =
+    createCollisionShape(Direction.Axis.Z, 0.125, 0.875, 0., 0.5);
+    public static final VoxelShape OUTLINE_NORTH_UPPERWEST =
+    createOutlineShape(Direction.Axis.Z, 0.125, 0.875, 0., 0.5);
+    public static final VoxelShape SOUTH_CENTER =
+    createCollisionShape(Direction.Axis.Z, 0.5, 0.5, 0.5, 0.5);
+    public static final VoxelShape OUTLINE_SOUTH_CENTER =
+    createOutlineShape(Direction.Axis.Z, 0.5, 0.5, 0.5, 0.5);
+    public static final VoxelShape SOUTH_UPPER =
+    createCollisionShape(Direction.Axis.Z, 0.5, 0.875, 0.5, 0.5);
+    public static final VoxelShape OUTLINE_SOUTH_UPPER =
+    createOutlineShape(Direction.Axis.Z, 0.5, 0.875, 0.5, 0.5);
+    public static final VoxelShape SOUTH_UPPEREAST =
+    createCollisionShape(Direction.Axis.Z, 0.875, 0.875, 0.5, 0.5);
+    public static final VoxelShape OUTLINE_SOUTH_UPPEREAST =
+    createOutlineShape(Direction.Axis.Z, 0.875, 0.875, 0.5, 0.5);
+    public static final VoxelShape SOUTH_EAST =
+    createCollisionShape(Direction.Axis.Z, 0.875, 0.5, 0.5, 0.5);
+    public static final VoxelShape OUTLINE_SOUTH_EAST =
+    createOutlineShape(Direction.Axis.Z, 0.875, 0.5, 0.5, 0.5);
+    public static final VoxelShape SOUTH_LOWEREAST =
+    createCollisionShape(Direction.Axis.Z, 0.875, 0.125, 0.5, 0.5);
+    public static final VoxelShape OUTLINE_SOUTH_LOWEREAST =
+    createOutlineShape(Direction.Axis.Z, 0.875, 0.125, 0.5, 0.5);
+    public static final VoxelShape SOUTH_LOWER =
+    createCollisionShape(Direction.Axis.Z, 0.5, 0.125, 0.5, 0.5);
+    public static final VoxelShape OUTLINE_SOUTH_LOWER =
+    createOutlineShape(Direction.Axis.Z, 0.5, 0.125, 0.5, 0.5);
+    public static final VoxelShape SOUTH_LOWERWEST =
+    createCollisionShape(Direction.Axis.Z, 0.125, 0.125, 0.5, 0.5);
+    public static final VoxelShape OUTLINE_SOUTH_LOWERWEST =
+    createOutlineShape(Direction.Axis.Z, 0.125, 0.125, 0.5, 0.5);
+    public static final VoxelShape SOUTH_WEST =
+    createCollisionShape(Direction.Axis.Z, 0.125, 0.5, 0.5, 0.5);
+    public static final VoxelShape OUTLINE_SOUTH_WEST =
+    createOutlineShape(Direction.Axis.Z, 0.125, 0.5, 0.5, 0.5);
+    public static final VoxelShape SOUTH_UPPERWEST =
+    createCollisionShape(Direction.Axis.Z, 0.125, 0.875, 0.5, 0.5);
+    public static final VoxelShape OUTLINE_SOUTH_UPPERWEST =
+    createOutlineShape(Direction.Axis.Z, 0.125, 0.875, 0.5, 0.5);
+    public static final VoxelShape WEST_CENTER =
+    createCollisionShape(Direction.Axis.X, 0., 0.5, 0.5, 0.5);
+    public static final VoxelShape OUTLINE_WEST_CENTER =
+    createOutlineShape(Direction.Axis.X, 0., 0.5, 0.5, 0.5);
+    public static final VoxelShape WEST_UPPER =
+    createCollisionShape(Direction.Axis.X, 0., 0.875, 0.5, 0.5);
+    public static final VoxelShape OUTLINE_WEST_UPPER =
+    createOutlineShape(Direction.Axis.X, 0., 0.875, 0.5, 0.5);
+    public static final VoxelShape WEST_UPPERSOUTH =
+    createCollisionShape(Direction.Axis.X, 0., 0.875, 0.875, 0.5);
+    public static final VoxelShape OUTLINE_WEST_UPPERSOUTH =
+    createOutlineShape(Direction.Axis.X, 0., 0.875, 0.875, 0.5);
+    public static final VoxelShape WEST_SOUTH =
+    createCollisionShape(Direction.Axis.X, 0., 0.5, 0.875, 0.5);
+    public static final VoxelShape OUTLINE_WEST_SOUTH =
+    createOutlineShape(Direction.Axis.X, 0., 0.5, 0.875, 0.5);
+    public static final VoxelShape WEST_LOWERSOUTH =
+    createCollisionShape(Direction.Axis.X, 0., 0.125, 0.875, 0.5);
+    public static final VoxelShape OUTLINE_WEST_LOWERSOUTH =
+    createOutlineShape(Direction.Axis.X, 0., 0.125, 0.875, 0.5);
+    public static final VoxelShape WEST_LOWER =
+    createCollisionShape(Direction.Axis.X, 0., 0.125, 0.5, 0.5);
+    public static final VoxelShape OUTLINE_WEST_LOWER =
+    createOutlineShape(Direction.Axis.X, 0., 0.125, 0.5, 0.5);
+    public static final VoxelShape WEST_LOWERNORTH =
+    createCollisionShape(Direction.Axis.X, 0., 0.125, 0.125, 0.5);
+    public static final VoxelShape OUTLINE_WEST_LOWERNORTH =
+    createOutlineShape(Direction.Axis.X, 0., 0.125, 0.125, 0.5);
+    public static final VoxelShape WEST_NORTH =
+    createCollisionShape(Direction.Axis.X, 0., 0.5, 0.125, 0.5);
+    public static final VoxelShape OUTLINE_WEST_NORTH =
+    createOutlineShape(Direction.Axis.X, 0., 0.5, 0.125, 0.5);
+    public static final VoxelShape WEST_UPPERNORTH =
+    createCollisionShape(Direction.Axis.X, 0., 0.875, 0.125, 0.5);
+    public static final VoxelShape OUTLINE_WEST_UPPERNORTH =
+    createOutlineShape(Direction.Axis.X, 0., 0.875, 0.125, 0.5);
+    public static final VoxelShape EAST_CENTER =
+    createCollisionShape(Direction.Axis.X, 0.5, 0.5, 0.5, 0.5);
+    public static final VoxelShape OUTLINE_EAST_CENTER =
+    createOutlineShape(Direction.Axis.X, 0.5, 0.5, 0.5, 0.5);
+    public static final VoxelShape EAST_UPPER =
+    createCollisionShape(Direction.Axis.X, 0.5, 0.875, 0.5, 0.5);
+    public static final VoxelShape OUTLINE_EAST_UPPER =
+    createOutlineShape(Direction.Axis.X, 0.5, 0.875, 0.5, 0.5);
+    public static final VoxelShape EAST_UPPERSOUTH =
+    createCollisionShape(Direction.Axis.X, 0.5, 0.875, 0.875, 0.5);
+    public static final VoxelShape OUTLINE_EAST_UPPERSOUTH =
+    createOutlineShape(Direction.Axis.X, 0.5, 0.875, 0.875, 0.5);
+    public static final VoxelShape EAST_SOUTH =
+    createCollisionShape(Direction.Axis.X, 0.5, 0.5, 0.875, 0.5);
+    public static final VoxelShape OUTLINE_EAST_SOUTH =
+    createOutlineShape(Direction.Axis.X, 0.5, 0.5, 0.875, 0.5);
+    public static final VoxelShape EAST_LOWERSOUTH =
+    createCollisionShape(Direction.Axis.X, 0.5, 0.125, 0.875, 0.5);
+    public static final VoxelShape OUTLINE_EAST_LOWERSOUTH =
+    createOutlineShape(Direction.Axis.X, 0.5, 0.125, 0.875, 0.5);
+    public static final VoxelShape EAST_LOWER =
+    createCollisionShape(Direction.Axis.X, 0.5, 0.125, 0.5, 0.5);
+    public static final VoxelShape OUTLINE_EAST_LOWER =
+    createOutlineShape(Direction.Axis.X, 0.5, 0.125, 0.5, 0.5);
+    public static final VoxelShape EAST_LOWERNORTH =
+    createCollisionShape(Direction.Axis.X, 0.5, 0.125, 0.125, 0.5);
+    public static final VoxelShape OUTLINE_EAST_LOWERNORTH =
+    createOutlineShape(Direction.Axis.X, 0.5, 0.125, 0.125, 0.5);
+    public static final VoxelShape EAST_NORTH =
+    createCollisionShape(Direction.Axis.X, 0.5, 0.5, 0.125, 0.5);
+    public static final VoxelShape OUTLINE_EAST_NORTH =
+    createOutlineShape(Direction.Axis.X, 0.5, 0.5, 0.125, 0.5);
+    public static final VoxelShape EAST_UPPERNORTH =
+    createCollisionShape(Direction.Axis.X, 0.5, 0.875, 0.125, 0.5);
+    public static final VoxelShape OUTLINE_EAST_UPPERNORTH =
+    createOutlineShape(Direction.Axis.X, 0.5, 0.875, 0.125, 0.5);
+    public static final VoxelShape X_CENTER =
+    createCollisionShape(Direction.Axis.X, 0., 0.5, 0.5, 1.);
+    public static final VoxelShape OUTLINE_X_CENTER =
+    createOutlineShape(Direction.Axis.X, 0., 0.5, 0.5, 1.);
+    public static final VoxelShape X_UPPER =
+    createCollisionShape(Direction.Axis.X, 0., 0.875, 0.5, 1.);
+    public static final VoxelShape OUTLINE_X_UPPER =
+    createOutlineShape(Direction.Axis.X, 0., 0.875, 0.5, 1.);
+    public static final VoxelShape X_UPPERSOUTH =
+    createCollisionShape(Direction.Axis.X, 0., 0.875, 0.875, 1.);
+    public static final VoxelShape OUTLINE_X_UPPERSOUTH =
+    createOutlineShape(Direction.Axis.X, 0., 0.875, 0.875, 1.);
+    public static final VoxelShape X_SOUTH =
+    createCollisionShape(Direction.Axis.X, 0., 0.5, 0.875, 1.);
+    public static final VoxelShape OUTLINE_X_SOUTH =
+    createOutlineShape(Direction.Axis.X, 0., 0.5, 0.875, 1.);
+    public static final VoxelShape X_LOWERSOUTH =
+    createCollisionShape(Direction.Axis.X, 0., 0.125, 0.875, 1.);
+    public static final VoxelShape OUTLINE_X_LOWERSOUTH =
+    createOutlineShape(Direction.Axis.X, 0., 0.125, 0.875, 1.);
+    public static final VoxelShape X_LOWER =
+    createCollisionShape(Direction.Axis.X, 0., 0.125, 0.5, 1.);
+    public static final VoxelShape OUTLINE_X_LOWER =
+    createOutlineShape(Direction.Axis.X, 0., 0.125, 0.5, 1.);
+    public static final VoxelShape X_LOWERNORTH =
+    createCollisionShape(Direction.Axis.X, 0., 0.125, 0.125, 1.);
+    public static final VoxelShape OUTLINE_X_LOWERNORTH =
+    createOutlineShape(Direction.Axis.X, 0., 0.125, 0.125, 1.);
+    public static final VoxelShape X_NORTH =
+    createCollisionShape(Direction.Axis.X, 0., 0.5, 0.125, 1.);
+    public static final VoxelShape OUTLINE_X_NORTH =
+    createOutlineShape(Direction.Axis.X, 0., 0.5, 0.125, 1.);
+    public static final VoxelShape X_UPPERNORTH =
+    createCollisionShape(Direction.Axis.X, 0., 0.875, 0.125, 1.);
+    public static final VoxelShape OUTLINE_X_UPPERNORTH =
+    createOutlineShape(Direction.Axis.X, 0., 0.875, 0.125, 1.);
+    public static final VoxelShape Y_CENTER =
+    createCollisionShape(Direction.Axis.Y, 0.5, 0., 0.5, 1.);
+    public static final VoxelShape OUTLINE_Y_CENTER =
+    createOutlineShape(Direction.Axis.Y, 0.5, 0., 0.5, 1.);
+    public static final VoxelShape Y_NORTH =
+    createCollisionShape(Direction.Axis.Y, 0.5, 0., 0.125, 1.);
+    public static final VoxelShape OUTLINE_Y_NORTH =
+    createOutlineShape(Direction.Axis.Y, 0.5, 0., 0.125, 1.);
+    public static final VoxelShape Y_NORTHEAST =
+    createCollisionShape(Direction.Axis.Y, 0.875, 0., 0.125, 1.);
+    public static final VoxelShape OUTLINE_Y_NORTHEAST =
+    createOutlineShape(Direction.Axis.Y, 0.875, 0., 0.125, 1.);
+    public static final VoxelShape Y_EAST =
+    createCollisionShape(Direction.Axis.Y, 0.875, 0., 0.5, 1.);
+    public static final VoxelShape OUTLINE_Y_EAST =
+    createOutlineShape(Direction.Axis.Y, 0.875, 0., 0.5, 1.);
+    public static final VoxelShape Y_SOUTHEAST =
+    createCollisionShape(Direction.Axis.Y, 0.875, 0., 0.875, 1.);
+    public static final VoxelShape OUTLINE_Y_SOUTHEAST =
+    createOutlineShape(Direction.Axis.Y, 0.875, 0., 0.875, 1.);
+    public static final VoxelShape Y_SOUTH =
+    createCollisionShape(Direction.Axis.Y, 0.5, 0., 0.875, 1.);
+    public static final VoxelShape OUTLINE_Y_SOUTH =
+    createOutlineShape(Direction.Axis.Y, 0.5, 0., 0.875, 1.);
+    public static final VoxelShape Y_SOUTHWEST =
+    createCollisionShape(Direction.Axis.Y, 0.125, 0., 0.875, 1.);
+    public static final VoxelShape OUTLINE_Y_SOUTHWEST =
+    createOutlineShape(Direction.Axis.Y, 0.125, 0., 0.875, 1.);
+    public static final VoxelShape Y_WEST =
+    createCollisionShape(Direction.Axis.Y, 0.125, 0., 0.5, 1.);
+    public static final VoxelShape OUTLINE_Y_WEST =
+    createOutlineShape(Direction.Axis.Y, 0.125, 0., 0.5, 1.);
+    public static final VoxelShape Y_NORTHWEST =
+    createCollisionShape(Direction.Axis.Y, 0.125, 0., 0.125, 1.);
+    public static final VoxelShape OUTLINE_Y_NORTHWEST =
+    createOutlineShape(Direction.Axis.Y, 0.125, 0., 0.125, 1.);
+    public static final VoxelShape Z_CENTER =
+    createCollisionShape(Direction.Axis.Z, 0.5, 0.5, 0., 1.);
+    public static final VoxelShape OUTLINE_Z_CENTER =
+    createOutlineShape(Direction.Axis.Z, 0.5, 0.5, 0., 1.);
+    public static final VoxelShape Z_UPPER =
+    createCollisionShape(Direction.Axis.Z, 0.5, 0.875, 0., 1.);
+    public static final VoxelShape OUTLINE_Z_UPPER =
+    createOutlineShape(Direction.Axis.Z, 0.5, 0.875, 0., 1.);
+    public static final VoxelShape Z_UPPEREAST =
+    createCollisionShape(Direction.Axis.Z, 0.875, 0.875, 0., 1.);
+    public static final VoxelShape OUTLINE_Z_UPPEREAST =
+    createOutlineShape(Direction.Axis.Z, 0.875, 0.875, 0., 1.);
+    public static final VoxelShape Z_EAST =
+    createCollisionShape(Direction.Axis.Z, 0.875, 0.5, 0., 1.);
+    public static final VoxelShape OUTLINE_Z_EAST =
+    createOutlineShape(Direction.Axis.Z, 0.875, 0.5, 0., 1.);
+    public static final VoxelShape Z_LOWEREAST =
+    createCollisionShape(Direction.Axis.Z, 0.875, 0.125, 0., 1.);
+    public static final VoxelShape OUTLINE_Z_LOWEREAST =
+    createOutlineShape(Direction.Axis.Z, 0.875, 0.125, 0., 1.);
+    public static final VoxelShape Z_LOWER =
+    createCollisionShape(Direction.Axis.Z, 0.5, 0.125, 0., 1.);
+    public static final VoxelShape OUTLINE_Z_LOWER =
+    createOutlineShape(Direction.Axis.Z, 0.5, 0.125, 0., 1.);
+    public static final VoxelShape Z_LOWERWEST =
+    createCollisionShape(Direction.Axis.Z, 0.125, 0.125, 0., 1.);
+    public static final VoxelShape OUTLINE_Z_LOWERWEST =
+    createOutlineShape(Direction.Axis.Z, 0.125, 0.125, 0., 1.);
+    public static final VoxelShape Z_WEST =
+    createCollisionShape(Direction.Axis.Z, 0.125, 0.5, 0., 1.);
+    public static final VoxelShape OUTLINE_Z_WEST =
+    createOutlineShape(Direction.Axis.Z, 0.125, 0.5, 0., 1.);
+    public static final VoxelShape Z_UPPERWEST =
+    createCollisionShape(Direction.Axis.Z, 0.125, 0.875, 0., 1.);
+    public static final VoxelShape OUTLINE_Z_UPPERWEST =
+    createOutlineShape(Direction.Axis.Z, 0.125, 0.875, 0., 1.);
+
+    public static final VoxelShape INTERSECT_CENTER = union(
+        cuboid(0.375, 0.4375, 0.4375, 0.625, 0.5625, 0.5625), union(
+            cuboid(0.4375, 0.375, 0.4375, 0.5625, 0.625, 0.5625),
+            cuboid(0.4375, 0.4375, 0.375, 0.5625, 0.5625, 0.625)
+        )
+    );
+    public static final VoxelShape INTERSECT_UPPER =
+    INTERSECT_CENTER.offset(0, 0.375, 0);
+    public static final VoxelShape INTERSECT_UPPERNORTH =
+    INTERSECT_CENTER.offset(0, 0.375, -0.375);
+    public static final VoxelShape INTERSECT_UPPERNORTHEAST =
+    INTERSECT_CENTER.offset(0.375, 0.375, -0.375);
 
     protected AbstractCylindricalRodBlock(Settings settings) {
         super(settings);
     }
 
     @Override
+    @SuppressWarnings("deprecation")
     public BlockState getStateForNeighborUpdate(
         BlockState state, Direction direction, BlockState neighborState,
         WorldAccess world, BlockPos pos, BlockPos neighborPos
