@@ -3,6 +3,8 @@ package io.github.eat_ram.cntrafficsymbols.core.client;
 import io.github.eat_ram.cntrafficsymbols.core.client.screen
        .TrafficLightConfigScreen;
 import io.github.eat_ram.cntrafficsymbols.core.network
+       .ClearTrafficLightCachePayload;
+import io.github.eat_ram.cntrafficsymbols.core.network
        .OpenTrafficLightConfigPayload;
 import io.github.eat_ram.cntrafficsymbols.core.network
        .RemoveTrafficLightGroupPayload;
@@ -38,6 +40,10 @@ public class MainClient implements ClientModInitializer {
                 payload.group(), payload.initialPos()
             ));
         }));
+        ClientPlayNetworking
+        .registerGlobalReceiver(ClearTrafficLightCachePayload.ID, (
+            payload, context
+        ) -> context.client().execute(ClientTrafficLightCache::clear));
         ClientPlayConnectionEvents.DISCONNECT
         .register((handler, client) -> ClientTrafficLightCache.clear());
     }

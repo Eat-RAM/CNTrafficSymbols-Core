@@ -6,7 +6,8 @@ import com.sk89q.worldedit.math.Vector3;
 import com.sk89q.worldedit.math.transform.Transform;
 import com.sk89q.worldedit.world.block.BaseBlock;
 import com.sk89q.worldedit.world.block.BlockStateHolder;
-import io.github.eat_ram.cntrafficsymbols.core.compat.worldedit.WorldEditPasteWarning;
+import io.github.eat_ram.cntrafficsymbols.core.compat.worldedit
+       .WorldEditPasteWarning;
 import me.fallenbreath.conditionalmixin.api.annotation.Condition;
 import me.fallenbreath.conditionalmixin.api.annotation.Restriction;
 import net.minecraft.block.Block;
@@ -70,10 +71,8 @@ public abstract class BlockTransformExtentMixin {
             if (!transform.equals(cntrafficsymbols_core$lastWarnedTransform)) {
                 cntrafficsymbols_core$lastWarnedTransform = transform;
                 cntrafficsymbols_core$LOGGER.warn(
-                    "[CNTrafficSymbols Core] Unsupported non-orthogonal or " +
-                    "vertical WorldEdit transform {} for block {}; keeping " +
-                    "original state.", transform,
-                    Registries.BLOCK.getId(mcBlock)
+"[CNTrafficSymbols Core] Unsupported non-orthogonal or vertical WorldEdit transform {} for block {}; keeping original state.",
+                    transform, Registries.BLOCK.getId(mcBlock)
                 );
             }
             cir.setReturnValue(block);

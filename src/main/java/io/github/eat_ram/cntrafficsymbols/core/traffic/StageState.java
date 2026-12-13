@@ -43,7 +43,7 @@ public class StageState {
         Map<BlockPos, List<LampSignal>> map = new HashMap<>(size);
         for (int i = 0; i < size; i++) {
             BlockPos pos = BlockPos.PACKET_CODEC.decode(buf);
-            int sigSize = buf.readByte();
+            int sigSize = buf.readUnsignedByte();
             List<LampSignal> sigs = new ArrayList<>(sigSize);
             for (int j = 0; j < sigSize; j++) {
                 sigs.add(LampSignal.PACKET_CODEC.decode(buf));

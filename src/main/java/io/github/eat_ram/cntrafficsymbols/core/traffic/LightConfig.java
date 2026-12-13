@@ -75,7 +75,7 @@ public class LightConfig {
 
     private static LightConfig read(ByteBuf buf) {
         int count = PacketCodecs.VAR_INT.decode(buf);
-        int size = buf.readByte();
+        int size = buf.readUnsignedByte();
         ByteList list = new ByteArrayList(size);
         for (int i = 0; i < size; i++) {
             list.add(buf.readByte());

@@ -50,6 +50,6 @@
   "gui.cntrafficsymbols_core.unit_entry": "U{0}: {1}",
   "gui.cntrafficsymbols_core.unit_title": "Unit {0}",
   "gui.cntrafficsymbols_core.yellow_threshold": "Yellow Threshold (s)",
-  "modmenu.descriptionTranslation.cntrafficsymbols_core": "CNTrafficSymbols Core Module",
+  "modmenu.descriptionTranslation.cntrafficsymbols_core": "Core module of CNTrafficSymbols",
   "msg.cntrafficsymbols_core.traffic_light.not_grouped": "This traffic light is not in any group"
 }

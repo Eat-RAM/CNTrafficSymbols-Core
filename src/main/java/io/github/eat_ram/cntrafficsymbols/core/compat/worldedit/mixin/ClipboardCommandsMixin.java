@@ -42,9 +42,8 @@ public abstract class ClipboardCommandsMixin {
         WorldEditPasteWarning.COPIED_BLOCKS.get();
         if (!blocks.isEmpty()) {
             actor.print(TextComponent.of(
-                "[CNTrafficSymbols Core] WARNING: Unsupported non-orthogonal" +
-                " or vertical WorldEdit transform for blocks, keeping " +
-                "original state:", TextColor.YELLOW
+"[CNTrafficSymbols Core] WARNING: Unsupported non-orthogonal or vertical WorldEdit transform for blocks, keeping original state:",
+                TextColor.YELLOW
             ));
             for (Block block : blocks.keySet()) {
                 actor.print(TranslatableComponent.of(

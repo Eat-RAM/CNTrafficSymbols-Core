@@ -2,9 +2,11 @@ package io.github.eat_ram.cntrafficsymbols.core.helper;
 
 import io.github.eat_ram.cntrafficsymbols.core.struct.FacePosition9;
 import org.jetbrains.annotations.Contract;
+import org.jetbrains.annotations.NotNull;
 
 public abstract class FacePosition9Mirrorer {
-    public static FacePosition9 mirrorX(FacePosition9 v) {
+    @Contract(pure = true)
+    public static FacePosition9 mirrorX(@NotNull FacePosition9 v) {
         switch (v.id / 9) {
             case 0: return FacePosition9.byID(v.id + 9);
             case 1: return FacePosition9.byID(v.id - 9);
@@ -15,10 +17,13 @@ public abstract class FacePosition9Mirrorer {
         }
     }
 
-    public static FacePosition9 mirrorZ(FacePosition9 v) {
+    @Contract(pure = true)
+    public static FacePosition9 mirrorZ(@NotNull FacePosition9 v) {
         switch (v.id / 9) {
-            case 0: return v.id < 2 ? v : FacePosition9.byID(10 - v.id); // WEST
-            case 1: return v.id < 11 ? v : FacePosition9.byID(28 - v.id); // EAST
+            case 0:
+                return v.id < 2 ? v : FacePosition9.byID(10 - v.id); // WEST
+            case 1:
+                return v.id < 11 ? v : FacePosition9.byID(28 - v.id); // EAST
             case 2:
                 switch (v.id) {
                     case 19: return FacePosition9.DOWN_SOUTH;

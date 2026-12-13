@@ -110,16 +110,15 @@ public class TrafficLightGroup {
         lights.put(firstPos, config);
 
         List<StageState> stages = new ArrayList<>();
+        int greenIdx = unitCount == 1 ? 0 : (unitCount == 2 ? 1 : 2);
         // Stage 0: Green (30s)
         StageState s0 = new StageState(600, 0f);
-        s0.setSignal(firstPos, unitCount == 2 ? 1 : 2,
-                     LampSignal.GREEN, unitCount);
+        s0.setSignal(firstPos, greenIdx, LampSignal.GREEN, unitCount);
         stages.add(s0);
 
         // Stage 1: Green Flashing (3s)
         StageState s1 = new StageState(60, 0.455f);
-        s1.setSignal(firstPos, unitCount == 2 ? 1 : 2,
-                     LampSignal.GREEN_FLASHING, unitCount);
+        s1.setSignal(firstPos, greenIdx, LampSignal.GREEN_FLASHING, unitCount);
         stages.add(s1);
 
         // Stage 2: Yellow (3s)
@@ -438,6 +437,7 @@ public class TrafficLightGroup {
         }
 
         int remTicks = this.getRemainingTicksInStage(effectiveTime, stageIdx);
+        int cycle = this.calculateTotalCycle();
         int size = this.stages.size();
         int nextStage = (stageIdx + 1) % size;
         int visited = 0;
@@ -455,7 +455,17 @@ public class TrafficLightGroup {
             if (!sameColor) {
                 break;
             }
-            remTicks += ns.getDurationTicks();
+            if (this.timingMode == TimingMode.TIME_INTERVAL) {
+                remTicks += ns.getDurationTicks();
+            } else {
+                float sNorm = ns.getInstantNormalized();
+                float nextNorm =
+                this.stages.get((nextStage + 1) % size).getInstantNormalized();
+                if (nextNorm <= sNorm) {
+                    nextNorm += 1f;
+                }
+                remTicks += (int)Math.max(0, (nextNorm - sNorm) * cycle);
+            }
             nextStage = (nextStage + 1) % size;
             visited++;
         }

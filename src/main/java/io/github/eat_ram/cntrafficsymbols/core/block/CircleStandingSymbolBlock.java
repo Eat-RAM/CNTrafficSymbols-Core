@@ -170,7 +170,8 @@ extends Attachment3DoubleFaceFacingBlock {
                     sx, sy, oneMinusThickness, oneMinusSx, dMinusSy, 1.
                 ));
                 shape2N = union(shape2N, cuboid(
-                    sx, 1. - dMinusSy, oneMinusThickness, oneMinusSx, 1. - sy, 1.
+                    sx, 1. - dMinusSy, oneMinusThickness,
+                    oneMinusSx, 1. - sy, 1.
                 ));
                 shape0E = union(shape0E, cuboid(
                     0., sy + oneMinusDHalf, sx,
@@ -200,7 +201,8 @@ extends Attachment3DoubleFaceFacingBlock {
                     oneMinusThickness, sy, sx, 1., dMinusSy, oneMinusSx
                 ));
                 shape2W = union(shape2W, cuboid(
-                    oneMinusThickness, 1. - dMinusSy, sx, 1., 1. - sy, oneMinusSx
+                    oneMinusThickness, 1. - dMinusSy, sx,
+                    1., 1. - sy, oneMinusSx
                 ));
             }
             CACHED_SHAPES.put(pair, new Quartet<>(

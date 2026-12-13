@@ -54,6 +54,12 @@ public class NumericTextFieldWidget extends TextFieldWidget {
         this.getText().contains(".") && !this.getSelectedText().contains(".");
         boolean hasHyphen =
         this.getText().contains("-") && !this.getSelectedText().contains("-");
+        boolean canPlaceLeadingHyphen =
+        this.getText().isEmpty() ||
+        this.getText().equals(this.getSelectedText()) ||
+        (this.getCursor() == 0 && !this.getText().startsWith("-")) ||
+        (this.getSelectedText().startsWith("-") &&
+         this.getText().startsWith("-"));
         for (int i = 0; i < string.length(); i++) {
             char c = string.charAt(i);
             if (c >= '0' && c <= '9') {
@@ -61,7 +67,8 @@ public class NumericTextFieldWidget extends TextFieldWidget {
             } else if (this.allowDecimal && c == '.' && !hasDot) {
                 sb.append('.');
                 hasDot = true;
-            } else if (this.allowNegative && c == '-' && !hasHyphen) {
+            } else if (this.allowNegative && c == '-' && !hasHyphen &&
+                       canPlaceLeadingHyphen && sb.isEmpty()) {
                 sb.append('-');
                 hasHyphen = true;
             }

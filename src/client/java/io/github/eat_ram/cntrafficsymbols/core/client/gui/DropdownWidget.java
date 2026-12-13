@@ -238,8 +238,12 @@ public class DropdownWidget<T> extends ClickableWidget {
 
             if (mx >= px && mx < px + pw && my >= py && my < py + ph) {
                 int clickedRow = (int)(my - py - 1) / this.itemHeight;
+                int visibleCount =
+                Math.min(this.items.size(), this.maxVisibleItems);
                 int targetIdx = this.scrollOffset + clickedRow;
-                if (targetIdx >= 0 && targetIdx < this.items.size()) {
+                if (my >= py + 1 && clickedRow >= 0 &&
+                    clickedRow < visibleCount &&
+                    targetIdx < this.items.size()) {
                     this.selectedItem = this.items.get(targetIdx);
                     this.onSelect.accept(this.selectedItem);
                     this.isOpen = false;

@@ -1,6 +1,8 @@
 package io.github.eat_ram.cntrafficsymbols.core;
 
 import io.github.eat_ram.cntrafficsymbols.core.network
+       .ClearTrafficLightCachePayload;
+import io.github.eat_ram.cntrafficsymbols.core.network
        .OpenTrafficLightConfigPayload;
 import io.github.eat_ram.cntrafficsymbols.core.network
        .RemoveTrafficLightGroupPayload;
@@ -34,6 +36,10 @@ public class Main implements ModInitializer {
         PayloadTypeRegistry.clientboundPlay().register(
             RemoveTrafficLightGroupPayload.ID,
             RemoveTrafficLightGroupPayload.CODEC
+        );
+        PayloadTypeRegistry.clientboundPlay().register(
+            ClearTrafficLightCachePayload.ID,
+            ClearTrafficLightCachePayload.CODEC
         );
         PayloadTypeRegistry.serverboundPlay().register(
             UpdateTrafficLightGroupPayload.ID,
@@ -73,6 +79,8 @@ public class Main implements ModInitializer {
 
         ServerEntityLevelChangeEvents.AFTER_PLAYER_CHANGE_LEVEL
         .register((player, origin, destination) -> {
+            ServerPlayNetworking
+            .send(player, ClearTrafficLightCachePayload.INSTANCE);
             for (TrafficLightGroup g :
                  TrafficLightGroupManager.get(destination).getAllGroups()) {
                 ServerPlayNetworking
